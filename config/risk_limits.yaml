@@ -1,0 +1,38 @@
+position_limits:
+  per_user:
+    max_contracts_per_series: 500
+    max_notional_per_category: 50000
+    max_delta_per_contract: 10000
+
+  market_wide:
+    max_contracts_per_series: 5000
+
+portfolio_limits:
+  max_portfolio_delta: 25000
+  max_portfolio_gamma_per_cent: 5000
+  max_portfolio_vega_per_pct: 10000
+  max_single_contract_concentration: 0.30
+  max_single_category_concentration: 0.50
+
+circuit_breakers:
+  l1:
+    underlying_move: 0.15
+    window_minutes: 5
+    halt_minutes: 5
+
+  l2:
+    underlying_move: 0.30
+    window_minutes: 15
+    halt_minutes: 30
+
+  max_price_ratio: 3.0  # reject trades > 3x theoretical
+
+daily_loss:
+  widen_spreads_at: 3000
+  halt_quoting_at: 5000
+
+margin:
+  model: full_collateralization
+  short_call_margin_formula: "1 - K"
+  short_put_margin_formula: "K"
+  buyer_pays_full_premium: true

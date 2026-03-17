@@ -1,0 +1,22 @@
+tracked_series:
+  - series_ticker: KXFEDDECISION
+    category: economics
+    min_volume_24h: 10000
+    max_spread: 0.05
+    priority: 1
+
+  - series_ticker: KXCPI
+    category: economics
+    min_volume_24h: 5000
+    max_spread: 0.05
+    priority: 2
+
+  - series_ticker: KXGDP
+    category: economics
+    min_volume_24h: 5000
+    max_spread: 0.05
+    priority: 3
+
+polling:
+  interval_seconds: 15
+  max_contracts_per_series: 10

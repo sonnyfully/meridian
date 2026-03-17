@@ -1,0 +1,56 @@
+events:
+  - name: "FOMC March Meeting"
+    time: "2026-03-19T14:00:00-04:00"
+    affects_series:
+      - KXFEDDECISION
+    vol_impact: 0.4
+    bandwidth_days: 1.5
+
+  - name: "March CPI Release"
+    time: "2026-04-10T08:30:00-04:00"
+    affects_series:
+      - KXCPI
+    vol_impact: 0.3
+    bandwidth_days: 1.0
+
+  - name: "FOMC May Meeting"
+    time: "2026-05-06T14:00:00-04:00"
+    affects_series:
+      - KXFEDDECISION
+    vol_impact: 0.4
+    bandwidth_days: 1.5
+
+  - name: "April CPI Release"
+    time: "2026-05-13T08:30:00-04:00"
+    affects_series:
+      - KXCPI
+    vol_impact: 0.3
+    bandwidth_days: 1.0
+
+  - name: "Q1 GDP Release"
+    time: "2026-04-29T08:30:00-04:00"
+    affects_series:
+      - KXGDP
+    vol_impact: 0.25
+    bandwidth_days: 1.0
+
+  - name: "FOMC June Meeting"
+    time: "2026-06-17T14:00:00-04:00"
+    affects_series:
+      - KXFEDDECISION
+    vol_impact: 0.4
+    bandwidth_days: 1.5
+
+  - name: "May CPI Release"
+    time: "2026-06-10T08:30:00-04:00"
+    affects_series:
+      - KXCPI
+    vol_impact: 0.3
+    bandwidth_days: 1.0
+
+  - name: "FOMC July Meeting"
+    time: "2026-07-29T14:00:00-04:00"
+    affects_series:
+      - KXFEDDECISION
+    vol_impact: 0.4
+    bandwidth_days: 1.5
