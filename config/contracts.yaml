@@ -17,6 +17,159 @@ tracked_series:
     max_spread: 0.05
     priority: 3
 
+  - series_ticker: KXPAYROLLS
+    category: economics
+    min_volume_24h: 5000
+    max_spread: 0.06
+    priority: 4
+
+  - series_ticker: KXCPIYOY
+    category: economics
+    min_volume_24h: 4000
+    max_spread: 0.06
+    priority: 5
+
+  - series_ticker: KXCPICORE
+    category: economics
+    min_volume_24h: 4000
+    max_spread: 0.06
+    priority: 6
+
+tracked_markets:
+  - key: fed_nearest
+    series_ticker: KXFEDDECISION
+    category: economics
+    min_volume_24h: 10000
+    max_spread: 0.05
+    priority: 1
+    selection_rule: nearest_resolving
+
+  - key: fed_next
+    series_ticker: KXFEDDECISION
+    category: economics
+    min_volume_24h: 10000
+    max_spread: 0.05
+    priority: 2
+    selection_rule: next_after_nearest
+
+  - key: cpi_consensus
+    series_ticker: KXCPI
+    category: economics
+    min_volume_24h: 5000
+    max_spread: 0.05
+    priority: 3
+    selection_rule: nearest_resolving
+
+  - key: cpi_range
+    series_ticker: KXCPIRANGE
+    category: economics
+    min_volume_24h: 0
+    max_spread: 0.10
+    priority: 4
+    selection_rule: highest_open_interest
+
+  - key: cpi_core
+    series_ticker: KXCPICORE
+    category: economics
+    min_volume_24h: 4000
+    max_spread: 0.06
+    priority: 5
+    selection_rule: nearest_resolving
+
+  - key: gdp_release
+    series_ticker: KXGDP
+    category: economics
+    min_volume_24h: 5000
+    max_spread: 0.05
+    priority: 6
+    selection_rule: nearest_resolving
+
+  - key: payrolls_release
+    series_ticker: KXPAYROLLS
+    category: economics
+    min_volume_24h: 5000
+    max_spread: 0.06
+    priority: 7
+    selection_rule: nearest_resolving
+
+  - key: election_winner_2028
+    series_ticker: KXPRESPERSON-28
+    category: politics
+    min_volume_24h: 0
+    max_spread: 0.12
+    priority: 8
+    selection_rule: highest_open_interest
+
+  - key: gop_nominee_2028
+    series_ticker: KXPRESNOMR-28
+    category: politics
+    min_volume_24h: 0
+    max_spread: 0.12
+    priority: 9
+    selection_rule: highest_open_interest
+
+  - key: dem_nominee_2028
+    series_ticker: KXPRESNOMD-28
+    category: politics
+    min_volume_24h: 0
+    max_spread: 0.12
+    priority: 10
+    selection_rule: highest_open_interest
+
+  - key: la_mayor_first_round
+    series_ticker: KXLAMAYOR1R-26
+    category: politics
+    min_volume_24h: 0
+    max_spread: 0.12
+    priority: 11
+    selection_rule: highest_open_interest
+
 polling:
   interval_seconds: 15
   max_contracts_per_series: 10
+
+structured_families:
+  - series_ticker: KXCPIRANGE
+    family_type: range_bucket
+    family_id: cpi_release_range
+    category: economics
+    buckets:
+      - key: cool
+        label: Below 2.0%
+        lower_bound: null
+        upper_bound: 2.0
+        match_substrings: ["below 2.0"]
+      - key: target
+        label: 2.0% to 3.0%
+        lower_bound: 2.0
+        upper_bound: 3.0
+        match_substrings: ["2.0 to 3.0"]
+      - key: hot
+        label: Above 3.0%
+        lower_bound: 3.0
+        upper_bound: null
+        match_substrings: ["above 3.0"]
+
+  - series_ticker: KXPRESPERSON-28
+    family_type: partition_bucket
+    family_id: president_winner_2028
+    category: politics
+    match_all_contracts: true
+
+  - series_ticker: KXPRESNOMR-28
+    family_type: partition_bucket
+    family_id: republican_nominee_2028
+    category: politics
+    match_all_contracts: true
+
+  - series_ticker: KXPRESNOMD-28
+    family_type: partition_bucket
+    family_id: democratic_nominee_2028
+    category: politics
+    match_all_contracts: true
+
+  - series_ticker: KXLAMAYOR1R-26
+    family_type: partition_bucket
+    family_id: los_angeles_mayor_first_round_2026
+    category: politics
+    match_all_contracts: true

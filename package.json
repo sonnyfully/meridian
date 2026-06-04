@@ -1,0 +1,14 @@
+{
+  "name": "meridian",
+  "private": true,
+  "scripts": {
+    "setup:api": "./.venv/bin/python -m pip install -e packages/engine -e packages/api",
+    "setup:web": "npm --prefix packages/web install",
+    "setup": "npm run setup:api && npm run setup:web",
+    "dev:api": "./scripts/dev_api.sh",
+    "dev:web": "npm --prefix packages/web run dev -- --hostname 127.0.0.1 --port 3000",
+    "dev": "./scripts/dev_all.sh",
+    "test:web": "npm --prefix packages/web test",
+    "build:web": "npm --prefix packages/web run build"
+  }
+}

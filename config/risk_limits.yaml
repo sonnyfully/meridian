@@ -1,18 +1,18 @@
 position_limits:
   per_user:
-    max_contracts_per_series: 500
-    max_notional_per_category: 50000
-    max_delta_per_contract: 10000
+    max_contracts_per_series: 1000000
+    max_notional_per_category: 1000000
+    max_delta_per_contract: 1000000
 
   market_wide:
-    max_contracts_per_series: 5000
+    max_contracts_per_series: 5000000
 
 portfolio_limits:
-  max_portfolio_delta: 25000
-  max_portfolio_gamma_per_cent: 5000
-  max_portfolio_vega_per_pct: 10000
-  max_single_contract_concentration: 0.30
-  max_single_category_concentration: 0.50
+  max_portfolio_delta: 1000000
+  max_portfolio_gamma_per_cent: 1000000
+  max_portfolio_vega_per_pct: 1000000
+  max_single_contract_concentration: 1.0
+  max_single_category_concentration: 1.0
 
 circuit_breakers:
   l1:
@@ -25,14 +25,24 @@ circuit_breakers:
     window_minutes: 15
     halt_minutes: 30
 
-  max_price_ratio: 3.0  # reject trades > 3x theoretical
+  max_price_ratio: 1000000.0  # paper demo allows model-backed fills across the surface
 
 daily_loss:
-  widen_spreads_at: 3000
-  halt_quoting_at: 5000
+  widen_spreads_at: 1000000
+  halt_quoting_at: 2000000
 
 margin:
   model: full_collateralization
   short_call_margin_formula: "1 - K"
   short_put_margin_formula: "K"
   buyer_pays_full_premium: true
+
+paper_trading:
+  initial_cash: 10000
+
+matching:
+  default_mode: continuous
+  batch_underlyings: []
+  batch_series: []
+  batch_auction_interval_minutes: 15
+  batch_auction_catalyst_interval_minutes: 5

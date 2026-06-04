@@ -3,10 +3,25 @@ pricing:
   monte_carlo_paths: 50000
   risk_free_rate: 0.05
 
+jump_diffusion:
+  lambda_base_per_year: 12.0
+  lambda_event_scale_per_year: 30.0
+  jump_mean: 0.0
+  jump_std: 0.35
+  steps_per_day: 8
+  reference_otm_only: false
+
 volatility:
   ewma_halflife_days: 5
   min_history_days: 30
+  cold_start_sigma_x: 0.80
   event_kernel_bandwidth_days: 1.5
+
+simulation:
+  tick_interval_seconds: 5.0
+  min_price: 0.02
+  max_price: 0.98
+  random_seed: null
 
 greeks:
   dp_bump: 0.005
@@ -32,3 +47,8 @@ validation:
   parity_tolerance: 0.001
   monotonicity_tolerance: 0.0001
   butterfly_tolerance: -0.0001
+
+range_bucket:
+  monte_carlo_paths: 12000
+  kernel_width_multiplier: 0.85
+  latent_vol_multiplier: 1.0
